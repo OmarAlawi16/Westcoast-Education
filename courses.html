@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kurser - Westcoast Education</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <script type="module" src="js/courses.js"></script>
+  </head>
+  <body data-page="courses">
+    <header class="site-header"></header>
+
+    <main class="site-main">
+      <div class="container">
+        <section class="section" aria-labelledby="courses-title">
+          <div class="section__header">
+            <div>
+              <h1 id="courses-title">Alla kurser</h1>
+              <p id="course-count"></p>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Filtrera kurser">
+              <button
+                type="button"
+                class="btn btn--primary btn--sm"
+                data-filter="all"
+                aria-pressed="true"
+              >
+                Alla
+              </button>
+              <button
+                type="button"
+                class="btn btn--secondary btn--sm"
+                data-filter="classroom"
+                aria-pressed="false"
+              >
+                Klassrum
+              </button>
+              <button
+                type="button"
+                class="btn btn--secondary btn--sm"
+                data-filter="distance"
+                aria-pressed="false"
+              >
+                Distans
+              </button>
+            </div>
+          </div>
+
+          <div class="course-grid" id="course-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer"></footer>
+  </body>
+</html>

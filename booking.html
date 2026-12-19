@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="sv">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Boka kurs - Westcoast Education</title>
+        <link rel="stylesheet" href="css/main.css" />
+        <script type="module" src="js/booking.js"></script>
+    </head>
+    <body data-page="booking">
+        <header class="site-header"></header>
+
+        <main class="site-main">
+            <div class="container">
+                <a class="back-link" href="courses.html"
+                    >&larr; Tillbaka till alla kurser</a
+                >
+
+                <section class="section" aria-labelledby="booking-title">
+                    <div class="section__header">
+                        <div>
+                            <h1 id="booking-title">Boka kurs</h1>
+                            <p>
+                                Välj kurs, logga in eller skapa konto, och
+                                slutför din bokning.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="booking-message" class="is-hidden"></div>
+                    <div id="booking-summary"></div>
+
+                    <!-- Välj kurs om ingen kurs kom med i URL:en -->
+                    <section
+                        id="course-picker-section"
+                        class="form is-hidden"
+                        aria-labelledby="picker-title"
+                    >
+                        <h2 id="picker-title">Välj utbildning</h2>
+                        <div class="form__row">
+                            <div class="form-group">
+                                <label class="form-label" for="course-select"
+                                    >Kurs</label
+                                >
+                                <select
+                                    class="form-control"
+                                    id="course-select"
+                                ></select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="mode-select"
+                                    >Bokningsform</label
+                                >
+                                <select
+                                    class="form-control"
+                                    id="mode-select"
+                                ></select>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Inloggning och registrering (visas när användaren inte är inloggad) -->
+                    <section
+                        id="auth-section"
+                        class="is-hidden"
+                        aria-labelledby="auth-title"
+                    >
+                        <h2 id="auth-title" class="visually-hidden">
+                            Logga in eller skapa konto
+                        </h2>
+
+                        <!-- Lokal demo-inloggning utan backend (sparas enbart i webbläsarens localStorage) -->
+                        <p class="info-note">
+                            <strong>Lokal demo-inloggning:</strong> Detta
+                            projekt har ingen backend. Konton sparas bara lokalt
+                            i webbläsarens <code>localStorage</code>. Du kan
+                            skapa ett nytt konto eller testa med
+                            <code>anna.lindqvist@example.se</code> /
+                            <code>password123</code>.
+                        </p>
+
+                        <div id="auth-message" class="is-hidden"></div>
+
+                        <div class="auth-grid">
+                            <form class="form" id="login-form" novalidate>
+                                <h3>Logga in</h3>
+                                <div class="form-group">
+                                    <label class="form-label" for="login-email"
+                                        >E-postadress</label
+                                    >
+                                    <input
+                                        class="form-control"
+                                        type="email"
+                                        id="login-email"
+                                        name="email"
+                                        autocomplete="email"
+                                        required
+                                    />
+                                </div>
+                                <div class="form-group">
+                                    <label
+                                        class="form-label"
+                                        for="login-password"
+                                        >Lösenord</label
+                                    >
+                                    <input
+                                        class="form-control"
+                                        type="password"
+                                        id="login-password"
+                                        name="password"
+                                        autocomplete="current-password"
+                                        required
+                                    />
+                                </div>
+                                <div class="form__actions">
+                                    <button
+                                        type="submit"
+                                        class="btn btn--primary"
+                                    >
+                                        Logga in
+                                    </button>
+                                </div>
+                            </form>
+
+                            <form class="form" id="register-form" novalidate>
+                                <h3>Skapa konto</h3>
+                                <div class="form-group">
+                                    <label
+                                        class="form-label"
+                                        for="register-name"
+                                        >Namn</label
+                                    >
+                                    <input
+                                        class="form-control"
+                                        type="text"
+                                        id="register-name"
+                                        name="name"
+                                        autocomplete="name"
+                                        required
+                                    />
+                                </div>
+                                <div class="form-group">
+                                    <label
+                                        class="form-label"
+                                        for="register-email"
+                                        >E-postadress</label
+                                    >
+                                    <input
+                                        class="form-control"
+                                        type="email"
+                                        id="register-email"
+                                        name="email"
+                                        autocomplete="email"
+                                        required
+                                    />
+                                </div>
+                                <div class="form-group">
+                                    <label
+                                        class="form-label"
+                                        for="register-password"
+                                        >Lösenord</label
+                                    >
+                                    <input
+                                        class="form-control"
+                                        type="password"
+                                        id="register-password"
+                                        name="password"
+                                        autocomplete="new-password"
+                                        minlength="6"
+                                        required
+                                    />
+                                    <span class="form-hint"
+                                        >Minst 6 tecken.</span
+                                    >
+                                </div>
+                                <div class="form__actions">
+                                    <button
+                                        type="submit"
+                                        class="btn btn--accent"
+                                    >
+                                        Skapa konto
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+
+                    <!-- Bokningsformulär (visas när användaren är inloggad) -->
+                    <section
+                        id="booking-form-section"
+                        class="is-hidden"
+                        aria-labelledby="booking-form-title"
+                    >
+                        <form class="form" id="booking-form" novalidate>
+                            <h2 id="booking-form-title">Dina uppgifter</h2>
+
+                            <div class="form-group">
+                                <label class="form-label" for="customer-name"
+                                    >Kundnamn *</label
+                                >
+                                <input
+                                    class="form-control"
+                                    type="text"
+                                    id="customer-name"
+                                    name="customerName"
+                                    required
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="billing-address"
+                                    >Faktureringsadress *</label
+                                >
+                                <input
+                                    class="form-control"
+                                    type="text"
+                                    id="billing-address"
+                                    name="billingAddress"
+                                    placeholder="Gatuadress, postnummer och ort"
+                                    required
+                                />
+                            </div>
+
+                            <div class="form__row">
+                                <div class="form-group">
+                                    <label
+                                        class="form-label"
+                                        for="customer-email"
+                                        >E-postadress *</label
+                                    >
+                                    <input
+                                        class="form-control"
+                                        type="email"
+                                        id="customer-email"
+                                        name="email"
+                                        required
+                                    />
+                                </div>
+
+                                <div class="form-group">
+                                    <label
+                                        class="form-label"
+                                        for="customer-phone"
+                                        >Mobilnummer *</label
+                                    >
+                                    <input
+                                        class="form-control"
+                                        type="tel"
+                                        id="customer-phone"
+                                        name="phone"
+                                        placeholder="070-123 45 67"
+                                        required
+                                    />
+                                </div>
+                            </div>
+
+                            <div class="form__actions">
+                                <button type="submit" class="btn btn--accent">
+                                    Slutför bokning
+                                </button>
+                                <a
+                                    class="btn btn--secondary"
+                                    href="courses.html"
+                                    >Avbryt</a
+                                >
+                            </div>
+                        </form>
+                    </section>
+                </section>
+            </div>
+        </main>
+
+        <footer class="site-footer"></footer>
+    </body>
+</html>
