@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="sv">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Admin - Westcoast Education</title>
+        <link rel="stylesheet" href="css/main.css" />
+        <script type="module" src="js/admin.js"></script>
+    </head>
+    <body data-page="admin">
+        <header class="site-header"></header>
+
+        <main class="site-main">
+            <div class="container">
+                <section class="section" aria-labelledby="admin-title">
+                    <div class="section__header">
+                        <div>
+                            <h1 id="admin-title">Administration</h1>
+                            <p>
+                                Lägg till nya kurser och se bokade kunder per
+                                kurs.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="admin-message" class="is-hidden"></div>
+                </section>
+
+                <section class="section" aria-labelledby="add-course-title">
+                    <h2 id="add-course-title">Lägg till ny kurs</h2>
+                    <form class="form" id="add-course-form" novalidate>
+                        <div class="form__row">
+                            <div class="form-group">
+                                <label class="form-label" for="course-title"
+                                    >Kurstitel *</label
+                                >
+                                <input
+                                    class="form-control"
+                                    type="text"
+                                    id="course-title"
+                                    name="title"
+                                    placeholder="t.ex. C# &amp; .NET Grund"
+                                    required
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="course-number"
+                                    >Kursnummer *</label
+                                >
+                                <input
+                                    class="form-control"
+                                    type="text"
+                                    id="course-number"
+                                    name="courseNumber"
+                                    placeholder="t.ex. WE-301"
+                                    required
+                                />
+                            </div>
+                        </div>
+
+                        <div class="form__row">
+                            <div class="form-group">
+                                <label class="form-label" for="course-days"
+                                    >Antal dagar *</label
+                                >
+                                <input
+                                    class="form-control"
+                                    type="number"
+                                    id="course-days"
+                                    name="days"
+                                    min="1"
+                                    max="60"
+                                    value="3"
+                                    required
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="course-price"
+                                    >Kostnad (SEK) *</label
+                                >
+                                <input
+                                    class="form-control"
+                                    type="number"
+                                    id="course-price"
+                                    name="price"
+                                    min="0"
+                                    step="100"
+                                    placeholder="t.ex. 19900"
+                                    required
+                                />
+                            </div>
+                        </div>
+
+                        <div class="form__row">
+                            <div class="form-group">
+                                <label
+                                    class="form-label"
+                                    for="course-start-date"
+                                    >Planerat startdatum</label
+                                >
+                                <input
+                                    class="form-control"
+                                    type="date"
+                                    id="course-start-date"
+                                    name="startDate"
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="course-image"
+                                    >Bild-URL (valfri)</label
+                                >
+                                <input
+                                    class="form-control"
+                                    type="url"
+                                    id="course-image"
+                                    name="image"
+                                    placeholder="Lämna tom för standardbild"
+                                />
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <span class="form-label"
+                                >Tillgängliga bokningsformer</span
+                            >
+                            <div class="form-check-group">
+                                <label class="form-check">
+                                    <input
+                                        type="checkbox"
+                                        name="hasClassroom"
+                                        checked
+                                    />
+                                    <span>Klassrum</span>
+                                </label>
+                                <label class="form-check">
+                                    <input
+                                        type="checkbox"
+                                        name="hasDistance"
+                                        checked
+                                    />
+                                    <span>Distans</span>
+                                </label>
+                                <label class="form-check">
+                                    <input
+                                        type="checkbox"
+                                        name="isCurrent"
+                                        checked
+                                    />
+                                    <span
+                                        >Visa som aktuell kurs på
+                                        startsidan</span
+                                    >
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="course-description"
+                                >Kort beskrivning</label
+                            >
+                            <textarea
+                                class="form-control"
+                                id="course-description"
+                                name="description"
+                                placeholder="Beskriv kort vad deltagaren lär sig under kursen."
+                            ></textarea>
+                            <span class="form-hint">
+                                Om beskrivning eller bild lämnas tom används ett
+                                standardvärde.
+                            </span>
+                        </div>
+
+                        <div class="form__actions">
+                            <button type="submit" class="btn btn--accent">
+                                Spara kurs
+                            </button>
+                            <button type="reset" class="btn btn--secondary">
+                                Rensa
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <section
+                    class="section"
+                    aria-labelledby="bookings-overview-title"
+                >
+                    <div class="section__header">
+                        <div>
+                            <h2 id="bookings-overview-title">
+                                Bokningar per kurs
+                            </h2>
+                            <p id="bookings-summary"></p>
+                        </div>
+                    </div>
+
+                    <div class="stack-md" id="bookings-overview"></div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="site-footer"></footer>
+    </body>
+</html>
