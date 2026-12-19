@@ -1,0 +1,511 @@
+// ==========================================================================
+// Components – knappar, badges, kurskort, formulär, admintabell och status
+// ==========================================================================
+
+@use "variables" as v;
+@use "mixins" as m;
+
+// --------------------------------------------------------------------------
+// Knappar
+// --------------------------------------------------------------------------
+.btn {
+  @include m.button-base;
+}
+
+.btn--primary {
+  @include m.button-variant(
+    v.$color-primary,
+    v.$color-surface,
+    v.$color-primary-dark
+  );
+}
+
+.btn--secondary {
+  @include m.button-variant(
+    v.$color-surface,
+    v.$color-primary,
+    v.$color-primary-light,
+    v.$color-primary
+  );
+}
+
+.btn--accent {
+  @include m.button-variant(
+    v.$color-accent,
+    v.$color-surface,
+    v.$color-accent-dark
+  );
+}
+
+.btn--danger {
+  @include m.button-variant(
+    v.$color-error,
+    v.$color-surface,
+    v.$color-error-dark
+  );
+}
+
+.btn--sm {
+  padding: 0.4rem 0.75rem;
+  font-size: v.$font-size-xs;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+// --------------------------------------------------------------------------
+// Badges (Klassrum / Distans)
+// --------------------------------------------------------------------------
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: v.$radius-pill;
+  font-size: v.$font-size-xs;
+  font-weight: v.$font-weight-semibold;
+  line-height: 1.4;
+}
+
+.badge--classroom {
+  background-color: v.$color-classroom-bg;
+  color: v.$color-classroom;
+}
+
+.badge--distance {
+  background-color: v.$color-distance-bg;
+  color: v.$color-distance;
+}
+
+.badge--neutral {
+  background-color: v.$color-border-light;
+  color: v.$color-text-muted;
+}
+
+// --------------------------------------------------------------------------
+// Kurskort
+// --------------------------------------------------------------------------
+.course-card {
+  @include m.flex(column);
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border-light;
+  border-radius: v.$radius-md;
+  overflow: hidden;
+  box-shadow: v.$shadow-sm;
+  transition: transform v.$transition-fast, box-shadow v.$transition-fast;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: v.$shadow-md;
+  }
+}
+
+.course-card__media {
+  background-color: v.$color-primary-light;
+  overflow: hidden;
+}
+
+.course-card__image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.course-card__body {
+  @include m.flex(column, flex-start, stretch, v.$space-sm);
+  flex: 1;
+  padding: v.$space-lg;
+}
+
+.course-card__badges {
+  @include m.flex(row, flex-start, center, v.$space-sm);
+  flex-wrap: wrap;
+}
+
+.course-card__title {
+  font-size: v.$font-size-lg;
+  color: v.$color-primary;
+}
+
+.course-card__description {
+  font-size: v.$font-size-sm;
+  color: v.$color-text-muted;
+}
+
+.course-card__meta {
+  @include m.flex(row, flex-start, center, v.$space-md);
+  flex-wrap: wrap;
+  font-size: v.$font-size-xs;
+  color: v.$color-text-muted;
+}
+
+.course-card__footer {
+  @include m.flex(row, space-between, center, v.$space-md);
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: v.$space-md;
+  border-top: 1px solid v.$color-border-light;
+}
+
+.course-card__price {
+  font-size: v.$font-size-lg;
+  font-weight: v.$font-weight-bold;
+  color: v.$color-primary;
+}
+
+// --------------------------------------------------------------------------
+// Formulär
+// --------------------------------------------------------------------------
+.form {
+  @include m.flex(column, flex-start, stretch, v.$space-md);
+  max-width: 42rem;
+  padding: v.$space-lg;
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border-light;
+  border-radius: v.$radius-md;
+  box-shadow: v.$shadow-sm;
+
+  @include m.respond-to(tablet) {
+    padding: v.$space-xl;
+  }
+}
+
+.form__row {
+  @include m.grid(1, v.$space-md);
+
+  @include m.respond-to(tablet) {
+    @include m.grid(2, v.$space-md);
+  }
+}
+
+.form-group {
+  @include m.flex(column, flex-start, stretch, v.$space-xs);
+}
+
+.form-label {
+  font-size: v.$font-size-sm;
+  font-weight: v.$font-weight-semibold;
+  color: v.$color-text;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-sm;
+  font-size: v.$font-size-base;
+  color: v.$color-text;
+  transition: border-color v.$transition-fast, box-shadow v.$transition-fast;
+
+  &::placeholder {
+    color: v.$color-text-muted;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: v.$color-accent;
+    box-shadow: 0 0 0 3px v.$color-accent-light;
+  }
+
+  &:disabled {
+    background-color: v.$color-surface-alt;
+    cursor: not-allowed;
+  }
+
+  &.is-invalid,
+  &[aria-invalid="true"] {
+    border-color: v.$color-error;
+  }
+}
+
+textarea.form-control {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.form-check-group {
+  @include m.flex(row, flex-start, center, v.$space-lg);
+  flex-wrap: wrap;
+}
+
+.form-check {
+  @include m.flex(row, flex-start, center, v.$space-sm);
+  font-size: v.$font-size-sm;
+  cursor: pointer;
+
+  input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: v.$color-primary;
+  }
+}
+
+.form-hint {
+  font-size: v.$font-size-xs;
+  color: v.$color-text-muted;
+}
+
+.form-error {
+  font-size: v.$font-size-xs;
+  font-weight: v.$font-weight-medium;
+  color: v.$color-error;
+}
+
+.form__actions {
+  @include m.flex(row, flex-start, center, v.$space-sm);
+  flex-wrap: wrap;
+  padding-top: v.$space-sm;
+}
+
+// --------------------------------------------------------------------------
+// Admin-tabell och lista
+// --------------------------------------------------------------------------
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border-light;
+  border-radius: v.$radius-md;
+  box-shadow: v.$shadow-sm;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: v.$font-size-sm;
+  text-align: left;
+
+  th,
+  td {
+    padding: v.$space-sm v.$space-md;
+    border-bottom: 1px solid v.$color-border-light;
+    vertical-align: middle;
+  }
+
+  thead th {
+    background-color: v.$color-primary-light;
+    color: v.$color-primary;
+    font-weight: v.$font-weight-semibold;
+    white-space: nowrap;
+  }
+
+  tbody tr:hover {
+    background-color: v.$color-surface-alt;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.admin-table__actions {
+  @include m.flex(row, flex-start, center, v.$space-sm);
+  white-space: nowrap;
+}
+
+.admin-list {
+  @include m.flex(column, flex-start, stretch, v.$space-sm);
+}
+
+.admin-list__item {
+  @include m.flex(column, flex-start, flex-start, v.$space-sm);
+  padding: v.$space-md;
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border-light;
+  border-radius: v.$radius-md;
+
+  @include m.respond-to(tablet) {
+    @include m.flex(row, space-between, center, v.$space-md);
+  }
+}
+
+// --------------------------------------------------------------------------
+// Statusmeddelanden
+// --------------------------------------------------------------------------
+.status-message {
+  padding: v.$space-md;
+  border: 1px solid transparent;
+  border-left-width: 4px;
+  border-radius: v.$radius-sm;
+  font-size: v.$font-size-sm;
+  font-weight: v.$font-weight-medium;
+}
+
+.status-message--success {
+  background-color: v.$color-success-bg;
+  border-color: v.$color-success;
+  color: v.$color-success;
+}
+
+.status-message--error {
+  background-color: v.$color-error-bg;
+  border-color: v.$color-error;
+  color: v.$color-error;
+}
+
+// --------------------------------------------------------------------------
+// Filterbar, kursdetalj och bokning
+// --------------------------------------------------------------------------
+.filter-bar {
+  @include m.flex(row, flex-start, center, v.$space-sm);
+  flex-wrap: wrap;
+}
+
+.course-detail {
+  @include m.grid(1, v.$space-xl);
+  align-items: start;
+
+  @include m.respond-to(desktop) {
+    @include m.grid(2, v.$space-2xl);
+  }
+}
+
+.course-detail__image {
+  width: 100%;
+  border-radius: v.$radius-lg;
+  box-shadow: v.$shadow-md;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.course-detail__panel {
+  @include m.flex(column, flex-start, stretch, v.$space-md);
+  min-width: 0;
+  padding: v.$space-lg;
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border-light;
+  border-radius: v.$radius-md;
+  box-shadow: v.$shadow-sm;
+
+  @include m.respond-to(tablet) {
+    padding: v.$space-xl;
+  }
+}
+
+.course-detail__facts {
+  @include m.grid(2, v.$space-md);
+  margin: 0;
+  padding-block: v.$space-md;
+  border-top: 1px solid v.$color-border-light;
+  border-bottom: 1px solid v.$color-border-light;
+}
+
+.course-detail__fact {
+  @include m.flex(column, flex-start, flex-start, v.$space-xs);
+
+  dt {
+    font-size: v.$font-size-xs;
+    font-weight: v.$font-weight-semibold;
+    color: v.$color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  dd {
+    margin: 0;
+    font-size: v.$font-size-base;
+    font-weight: v.$font-weight-semibold;
+    color: v.$color-primary;
+    overflow-wrap: break-word;
+  }
+}
+
+.booking-summary {
+  @include m.flex(column, flex-start, stretch, v.$space-sm);
+  margin-bottom: v.$space-xl;
+  padding: v.$space-lg;
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border-light;
+  border-left: 4px solid v.$color-accent;
+  border-radius: v.$radius-md;
+  box-shadow: v.$shadow-sm;
+}
+
+.booking-summary__meta {
+  @include m.flex(row, flex-start, center, v.$space-md);
+  flex-wrap: wrap;
+  font-size: v.$font-size-sm;
+  color: v.$color-text-muted;
+}
+
+.auth-grid {
+  @include m.grid(1, v.$space-xl);
+  align-items: start;
+
+  @include m.respond-to(desktop) {
+    @include m.grid(2, v.$space-xl);
+  }
+
+  .form {
+    max-width: none;
+  }
+}
+
+.info-note {
+  margin-bottom: v.$space-lg;
+  padding: v.$space-md;
+  background-color: v.$color-primary-light;
+  border-left: 4px solid v.$color-primary;
+  border-radius: v.$radius-sm;
+  font-size: v.$font-size-sm;
+  color: v.$color-primary;
+  overflow-wrap: anywhere;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: v.$space-xs;
+  margin-bottom: v.$space-lg;
+  font-size: v.$font-size-sm;
+  font-weight: v.$font-weight-medium;
+}
+
+.empty-state {
+  padding: v.$space-xl;
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border-light;
+  border-radius: v.$radius-md;
+  text-align: center;
+
+  p {
+    margin-top: v.$space-xs;
+  }
+}
+
+.stack-md {
+  @include m.flex(column, flex-start, stretch, v.$space-md);
+}
+
+.admin-course-card {
+  @include m.flex(column, flex-start, stretch, v.$space-md);
+  min-width: 0;
+  padding: v.$space-lg;
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border-light;
+  border-radius: v.$radius-md;
+  box-shadow: v.$shadow-sm;
+}
+
+.admin-course-card__header {
+  @include m.flex(column, flex-start, flex-start, v.$space-sm);
+
+  @include m.respond-to(tablet) {
+    @include m.flex(row, space-between, center, v.$space-md);
+  }
+}
+
+.admin-course-card__meta {
+  @include m.flex(row, flex-start, center, v.$space-sm);
+  flex-wrap: wrap;
+}
+
+.admin-empty {
+  padding: v.$space-md;
+  background-color: v.$color-surface-alt;
+  border: 1px dashed v.$color-border;
+  border-radius: v.$radius-sm;
+  font-size: v.$font-size-sm;
+  color: v.$color-text-muted;
+}

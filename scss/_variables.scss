@@ -1,0 +1,83 @@
+// ==========================================================================
+// Variables – Westcoast Education
+// ==========================================================================
+
+// Färger – Västkustblå IT-palett
+$color-primary: #0f3057;
+$color-primary-dark: #0a2240;
+$color-primary-light: #e6eef7;
+
+$color-accent: #0d9488;
+$color-accent-dark: #0f766e;
+$color-accent-light: #e6f7f5;
+
+// Bakgrund och ytor
+$color-bg: #f4f7fa;
+$color-surface: #ffffff;
+$color-surface-alt: #f8fafc;
+
+// Neutrala gråtoner
+$color-text: #1e293b;
+$color-text-muted: #475569;
+$color-border: #cbd5e1;
+$color-border-light: #e2e8f0;
+
+// Status- och badgefärger
+$color-success: #15803d;
+$color-success-bg: #dcfce7;
+$color-error: #b91c1c;
+$color-error-dark: #991b1b;
+$color-error-bg: #fee2e2;
+
+$color-classroom: #1d4ed8;
+$color-classroom-bg: #dbeafe;
+$color-distance: #0f766e;
+$color-distance-bg: #ccfbf1;
+
+// Typsnitt (fungerar med systemfonter eller laddad Google Font "Inter")
+$font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+$font-size-xs: 0.75rem;    // 12px
+$font-size-sm: 0.875rem;   // 14px
+$font-size-base: 1rem;     // 16px
+$font-size-lg: 1.125rem;   // 18px
+$font-size-xl: 1.25rem;    // 20px
+$font-size-2xl: 1.5rem;    // 24px
+$font-size-3xl: 2rem;      // 32px
+$font-size-4xl: 2.5rem;    // 40px
+
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+$line-height-base: 1.6;
+$line-height-tight: 1.2;
+
+// Spacing
+$space-xs: 0.25rem;   // 4px
+$space-sm: 0.5rem;    // 8px
+$space-md: 1rem;      // 16px
+$space-lg: 1.5rem;    // 24px
+$space-xl: 2rem;      // 32px
+$space-2xl: 3rem;     // 48px
+$space-3xl: 4rem;     // 64px
+
+// Layout och form
+$container-max-width: 1200px;
+
+$radius-sm: 0.375rem;
+$radius-md: 0.625rem;
+$radius-lg: 1rem;
+$radius-pill: 9999px;
+
+$shadow-sm: 0 1px 2px rgba(15, 48, 87, 0.06);
+$shadow-md: 0 4px 12px rgba(15, 48, 87, 0.08);
+$shadow-lg: 0 12px 24px rgba(15, 48, 87, 0.12);
+
+$transition-fast: 0.2s ease;
+
+// Breakpoints (mobile-first)
+$bp-tablet: 48rem;   // 768px
+$bp-desktop: 64rem;  // 1024px
+$bp-wide: 80rem;     // 1280px

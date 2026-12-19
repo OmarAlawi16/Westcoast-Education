@@ -1,0 +1,211 @@
+// ==========================================================================
+// Layout – header, navigering, main, kort-grid och footer
+// ==========================================================================
+
+@use "variables" as v;
+@use "mixins" as m;
+
+// Header och responsiv navigering
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: v.$color-surface;
+  border-bottom: 1px solid v.$color-border-light;
+  box-shadow: v.$shadow-sm;
+}
+
+.site-header__inner {
+  @include m.flex(row, space-between, center, v.$space-md);
+  flex-wrap: wrap;
+  min-height: 4rem;
+  padding-block: v.$space-sm;
+}
+
+.site-logo {
+  font-size: v.$font-size-lg;
+  font-weight: v.$font-weight-bold;
+  color: v.$color-primary;
+  letter-spacing: -0.02em;
+
+  span {
+    color: v.$color-accent;
+  }
+
+  &:hover {
+    color: v.$color-primary;
+  }
+}
+
+// Hamburger-knapp för mobilmeny
+.nav-toggle {
+  @include m.flex(column, center, center, 4px);
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  background-color: transparent;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-sm;
+  cursor: pointer;
+
+  &:hover {
+    background-color: v.$color-surface-alt;
+  }
+
+  @include m.respond-to(tablet) {
+    display: none;
+  }
+}
+
+.nav-toggle__bar {
+  display: block;
+  width: 1.25rem;
+  height: 2px;
+  background-color: v.$color-primary;
+  border-radius: 2px;
+}
+
+// Navigering (växlas med .is-open via Vanilla JS på mobil)
+.site-nav {
+  display: none;
+  width: 100%;
+  padding-top: v.$space-sm;
+  border-top: 1px solid v.$color-border-light;
+
+  &.is-open {
+    display: block;
+  }
+
+  @include m.respond-to(tablet) {
+    display: block;
+    width: auto;
+    padding-top: 0;
+    border-top: none;
+  }
+}
+
+.site-nav__list {
+  @include m.flex(column, flex-start, stretch, v.$space-xs);
+
+  @include m.respond-to(tablet) {
+    @include m.flex(row, flex-end, center, v.$space-lg);
+  }
+}
+
+.site-nav__link {
+  display: block;
+  padding: v.$space-sm 0;
+  font-size: v.$font-size-sm;
+  font-weight: v.$font-weight-medium;
+  color: v.$color-text;
+
+  &:hover,
+  &.is-active,
+  &[aria-current="page"] {
+    color: v.$color-accent-dark;
+  }
+
+  &.is-active,
+  &[aria-current="page"] {
+    font-weight: v.$font-weight-semibold;
+  }
+}
+
+// Huvudinnehåll
+.site-main {
+  flex: 1;
+  padding-block: v.$space-xl v.$space-3xl;
+
+  @include m.respond-to(tablet) {
+    padding-block: v.$space-2xl v.$space-3xl;
+  }
+}
+
+.hero {
+  margin-bottom: v.$space-2xl;
+  padding: v.$space-xl v.$space-lg;
+  border-radius: v.$radius-lg;
+  background: linear-gradient(135deg, v.$color-primary 0%, v.$color-primary-dark 100%);
+  color: v.$color-surface;
+  box-shadow: v.$shadow-md;
+
+  h1 {
+    color: v.$color-surface;
+    margin-bottom: v.$space-sm;
+  }
+
+  p {
+    max-width: 40rem;
+    color: v.$color-primary-light;
+    margin-bottom: v.$space-lg;
+  }
+
+  @include m.respond-to(tablet) {
+    padding: v.$space-2xl;
+  }
+}
+
+.hero__actions {
+  @include m.flex(row, flex-start, center, v.$space-sm);
+  flex-wrap: wrap;
+}
+
+.section {
+  margin-bottom: v.$space-2xl;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.section__header {
+  @include m.flex(column, flex-start, flex-start, v.$space-sm);
+  margin-bottom: v.$space-lg;
+
+  @include m.respond-to(tablet) {
+    @include m.flex(row, space-between, flex-end, v.$space-md);
+  }
+}
+
+// Responsivt kort-grid
+.course-grid {
+  @include m.grid(1, v.$space-lg);
+
+  @include m.respond-to(tablet) {
+    @include m.grid(2, v.$space-lg);
+  }
+
+  @include m.respond-to(desktop) {
+    @include m.grid(3, v.$space-xl);
+  }
+}
+
+// Footer
+.site-footer {
+  background-color: v.$color-primary-dark;
+  color: v.$color-primary-light;
+  padding-block: v.$space-xl;
+  font-size: v.$font-size-sm;
+}
+
+.site-footer__inner {
+  @include m.flex(column, flex-start, flex-start, v.$space-sm);
+
+  @include m.respond-to(tablet) {
+    @include m.flex(row, space-between, center, v.$space-md);
+  }
+}
+
+.site-footer p {
+  color: v.$color-primary-light;
+}
+
+.site-footer a {
+  color: v.$color-surface;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: v.$color-accent-light;
+  }
+}

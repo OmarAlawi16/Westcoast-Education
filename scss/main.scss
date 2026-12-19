@@ -1,0 +1,10 @@
+// ==========================================================================
+// Main – Westcoast Education
+// Importerar alla partials i rätt ordning med @use
+// ==========================================================================
+
+@use "variables";
+@use "mixins";
+@use "base";
+@use "layout";
+@use "components";

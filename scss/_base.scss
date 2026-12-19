@@ -1,0 +1,148 @@
+// ==========================================================================
+// Base – reset, typografi, container och tillgänglighet
+// ==========================================================================
+
+@use "variables" as v;
+@use "mixins" as m;
+
+// Enkel reset
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+// Grundtypografi och sidram
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  @include m.flex(column);
+  font-family: v.$font-family-base;
+  font-size: v.$font-size-base;
+  line-height: v.$line-height-base;
+  color: v.$color-text;
+  background-color: v.$color-bg;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: v.$color-primary;
+  font-weight: v.$font-weight-bold;
+  line-height: v.$line-height-tight;
+}
+
+h1 {
+  font-size: v.$font-size-2xl;
+
+  @include m.respond-to(tablet) {
+    font-size: v.$font-size-4xl;
+  }
+}
+
+h2 {
+  font-size: v.$font-size-xl;
+
+  @include m.respond-to(tablet) {
+    font-size: v.$font-size-2xl;
+  }
+}
+
+h3 {
+  font-size: v.$font-size-lg;
+}
+
+p {
+  color: v.$color-text-muted;
+}
+
+a {
+  color: v.$color-primary;
+  text-decoration: none;
+  transition: color v.$transition-fast;
+
+  &:hover {
+    color: v.$color-accent-dark;
+  }
+}
+
+// Container
+.container {
+  width: 100%;
+  max-width: v.$container-max-width;
+  margin-inline: auto;
+  padding-inline: v.$space-md;
+
+  @include m.respond-to(tablet) {
+    padding-inline: v.$space-lg;
+  }
+}
+
+// Tillgängliga fokusstilar
+:focus-visible {
+  outline: 3px solid v.$color-accent;
+  outline-offset: 2px;
+}
+
+// Hjälpklass för skärmläsare
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Enkel hjälpklass för att dölja element via JS
+.is-hidden {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
