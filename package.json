@@ -1,0 +1,26 @@
+{
+  "name": "westcoast-education",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "sass": "sass scss/main.scss css/main.css --style=expanded",
+  "sass:watch": "sass --watch scss/main.scss:css/main.css"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OmarAlawi16/Westcoast-Education.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/OmarAlawi16/Westcoast-Education/issues"
+  },
+  "homepage": "https://github.com/OmarAlawi16/Westcoast-Education#readme",
+  "devDependencies": {
+    "sass": "^2.2.0"
+  }
+}
